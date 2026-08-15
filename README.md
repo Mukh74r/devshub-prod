@@ -12,7 +12,13 @@
 
 **An open, end-to-end platform for organizing and competing in global online hackathons.**
 
-[Explore Features](#-features) • [Getting Started](#-getting-started) • [Architecture](#-architecture) • [Contributing](#-contributing) • [License](#-license)
+[Explore Features](#-features) • [Getting Started](#-getting-started) • [Architecture](#-architecture) • [Support on Ko-fi](#-support-the-project) • [Contributing](#-contributing) • [License](#-license)
+
+<br />
+
+<a href="https://ko-fi.com/Q6U6253YC2">
+  <img src="https://storage.ko-fi.com/cdn/kofi2.png?v=3" height="42" alt="Buy Me a Coffee at ko-fi.com" />
+</a>
 
 </div>
 
@@ -50,6 +56,22 @@ Whether you're an **organizer** hosting a global AI or Web3 hackathon with custo
 - **Winners Podium**: Dynamic 1st, 2nd, and 3rd place trophy showcase with prize allocations.
 - **Leaderboard Table**: Ranked standings sorted by judge evaluations and community votes.
 - **Builder Hall of Fame**: Top hacker profiles ranked by lifetime wins and hackathons completed.
+
+---
+
+## ☕ Support the Project
+
+DevsHub is a free and open-source project built for the global developer community. If you find this platform helpful, consider supporting our ongoing development, hosting, and server infrastructure on **Ko-fi**:
+
+<div align="center">
+
+[![Support on Ko-fi](https://img.shields.io/badge/Support%20me%20on-Ko--fi-ff5e5b?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/Q6U6253YC2)
+
+👉 **[https://ko-fi.com/Q6U6253YC2](https://ko-fi.com/Q6U6253YC2)**
+
+</div>
+
+Your support helps us keep the platform open, add AI evaluation features, and provide free tools for students and open-source organizers worldwide!
 
 ---
 
@@ -91,6 +113,7 @@ Whether you're an **organizer** hosting a global AI or Web3 hackathon with custo
 - **Icons**: [Lucide React](https://lucide.dev/) & Custom SVG Brand Icons
 - **Celebration Effects**: [Canvas Confetti](https://www.npmjs.com/package/canvas-confetti)
 - **State & Storage**: React Context + Browser `LocalStorage` persistence
+- **Funding & Support**: [Ko-fi Widget & Sponsorships](https://ko-fi.com/Q6U6253YC2)
 
 ---
 
@@ -104,7 +127,7 @@ devshub-prod/
 │   │   ├── layout.tsx           # Global RootLayout with HackathonProvider
 │   │   └── page.tsx             # Main application orchestrator & views
 │   ├── components/
-│   │   ├── common/              # SVG brand icons (GitHub, Twitter, Discord)
+│   │   ├── common/              # SVG brand icons (GitHub, Twitter, Discord, Ko-fi) & KofiWidget
 │   │   ├── hackathons/          # HackathonCard, Filter & 8-tab DetailView
 │   │   ├── judging/             # JudgingPortal & Rubric sliders
 │   │   ├── layout/              # Navbar, Footer & NotificationDrawer
