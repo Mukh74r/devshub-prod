@@ -16,12 +16,14 @@ import {
   Check,
   Compass,
   Code2,
-  ShieldAlert
+  ShieldAlert,
+  HelpCircle
 } from 'lucide-react';
 import NotificationDrawer from './NotificationDrawer';
 
 interface NavbarProps {
   onOpenCreateHackathon?: () => void;
+  onOpenSupport?: () => void;
   searchQuery?: string;
   onSearchChange?: (q: string) => void;
   activeView?: string;
@@ -30,6 +32,7 @@ interface NavbarProps {
 
 export const Navbar: React.FC<NavbarProps> = ({
   onOpenCreateHackathon,
+  onOpenSupport,
   searchQuery = '',
   onSearchChange,
   activeView = 'explore',
@@ -153,6 +156,17 @@ export const Navbar: React.FC<NavbarProps> = ({
               <Plus className="w-4 h-4" />
               Host Hackathon
             </button>
+
+            {/* Support / Help Button */}
+            {onOpenSupport && (
+              <button
+                onClick={onOpenSupport}
+                className="p-2 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-900 border border-transparent hover:border-slate-800 transition-colors"
+                title="Open Source Support & Help Hub"
+              >
+                <HelpCircle className="w-4 h-4" />
+              </button>
+            )}
 
             {/* Notification Bell */}
             <button

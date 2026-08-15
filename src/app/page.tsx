@@ -15,6 +15,7 @@ import { JudgingPortal } from '@/components/judging/JudgingPortal';
 import { OrganizerDashboard } from '@/components/organizer/OrganizerDashboard';
 import { CreateHackathonModal } from '@/components/organizer/CreateHackathonModal';
 import { LeaderboardView } from '@/components/leaderboard/LeaderboardView';
+import { SupportModal } from '@/components/common/SupportModal';
 import { Hackathon, Submission } from '@/types';
 import { 
   Trophy, 
@@ -27,7 +28,8 @@ import {
   ShieldCheck, 
   Zap,
   Code2,
-  Award
+  Award,
+  HelpCircle
 } from 'lucide-react';
 
 export default function HomePage() {
@@ -53,6 +55,7 @@ export default function HomePage() {
   const [isCreateHackathonOpen, setIsCreateHackathonOpen] = useState(false);
   const [isCreateTeamOpen, setIsCreateTeamOpen] = useState(false);
   const [isSubmissionPortalOpen, setIsSubmissionPortalOpen] = useState(false);
+  const [isSupportModalOpen, setIsSupportModalOpen] = useState(false);
   const [activeSubmissionDetail, setActiveSubmissionDetail] = useState<Submission | null>(null);
   const [targetHackathonForModal, setTargetHackathonForModal] = useState<Hackathon | null>(null);
 
@@ -105,6 +108,7 @@ export default function HomePage() {
       {/* Top Main Navigation */}
       <Navbar
         onOpenCreateHackathon={() => setIsCreateHackathonOpen(true)}
+        onOpenSupport={() => setIsSupportModalOpen(true)}
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
         activeView={activeView}
@@ -318,6 +322,23 @@ export default function HomePage() {
           setActiveView('judging');
         }}
       />
+
+      {/* Open Source Support & Community Modal */}
+      <SupportModal
+        isOpen={isSupportModalOpen}
+        onClose={() => setIsSupportModalOpen(false)}
+      />
+
+      {/* Floating Support Button */}
+      <div className="fixed bottom-6 right-6 z-30">
+        <button
+          onClick={() => setIsSupportModalOpen(true)}
+          className="group px-4 py-2.5 rounded-full bg-slate-900/90 hover:bg-blue-600 border border-slate-700/80 hover:border-blue-500 text-slate-300 hover:text-white text-xs font-bold shadow-2xl backdrop-blur-md transition-all flex items-center gap-2 hover:scale-105"
+        >
+          <HelpCircle className="w-4 h-4 text-blue-400 group-hover:text-white" />
+          <span>Support & Help</span>
+        </button>
+      </div>
 
       {/* Global Footer */}
       <Footer />
