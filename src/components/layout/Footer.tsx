@@ -1,6 +1,6 @@
 import React from 'react';
 import { Trophy, Globe, Heart } from 'lucide-react';
-import { GithubIcon, TwitterIcon, DiscordIcon } from '@/components/common/Icons';
+import { GithubIcon, TwitterIcon, DiscordIcon, KofiIcon } from '@/components/common/Icons';
 
 export const Footer: React.FC = () => {
   return (
@@ -41,8 +41,19 @@ export const Footer: React.FC = () => {
                 target="_blank" 
                 rel="noreferrer"
                 className="w-8 h-8 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-white hover:border-slate-700 transition-colors"
+                title="Discord Community"
               >
                 <DiscordIcon className="w-4 h-4" />
+              </a>
+              <a 
+                href="https://ko-fi.com/Q6U6253YC2" 
+                target="_blank" 
+                rel="noreferrer"
+                className="px-2.5 py-1.5 rounded-lg bg-amber-400/10 border border-amber-400/30 text-amber-300 hover:bg-amber-400 hover:text-slate-950 text-xs font-bold transition-all flex items-center gap-1.5"
+                title="Support on Ko-fi"
+              >
+                <KofiIcon className="w-3.5 h-3.5" />
+                <span>Ko-fi</span>
               </a>
             </div>
           </div>
