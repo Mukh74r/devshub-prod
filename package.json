@@ -1,7 +1,7 @@
 {
   "name": "devshub-prod",
   "version": "1.0.0",
-  "description": "Open Source Online Hackathon Platform for Organizers, Hackers, and Judges",
+  "description": "DevsHub — Open-Source Global Online Hackathon Operating System. Host, organize, and compete in virtual hackathons with skill-based squad matchmaking, 4-step submission wizard, weighted rubric scoring, and live arena leaderboards.",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -13,14 +13,20 @@
   "homepage": "https://github.com/Mukh74r/devshub-prod#readme",
   "keywords": [
     "hackathon",
-    "open-source",
-    "nextjs",
-    "react",
-    "tailwind-css",
+    "hackathons",
     "hackathon-platform",
+    "open-source",
+    "online-hackathon",
+    "nextjs",
+    "react-19",
+    "tailwind-css",
+    "typescript",
     "judging-rubric",
     "teammate-finder",
-    "leaderboard"
+    "leaderboard",
+    "developer-competition",
+    "ai-agents",
+    "web3"
   ],
   "scripts": {
     "dev": "next dev",
