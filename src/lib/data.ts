@@ -472,13 +472,71 @@ Participants will have access to exclusive API credits from OpenAI, Anthropic, G
         active: false,
       }
     ],
-    judges: [],
-    rubric: [],
-    sponsors: [],
-    faqs: [],
-    rules: ['All smart contracts must be verifiable on block explorers.'],
-    requirements: ['Deployed smart contract address on supported testnets.'],
-    starterKits: []
+    judges: [
+      {
+        id: 'judge-w3-1',
+        name: 'Satoshi Nakamoto Protocol Guild',
+        title: 'Lead Cryptographer',
+        company: 'Ethereum Foundation',
+        avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80',
+        bio: 'Core contributor to EVM rollups and ZK verifiable computation.'
+      }
+    ],
+    rubric: [
+      {
+        id: 'rub-w3-1',
+        name: 'Cryptographic Soundness',
+        description: 'Mathematical correctness, security audit posture, and smart contract resilience.',
+        weight: 35,
+        maxScore: 10
+      },
+      {
+        id: 'rub-w3-2',
+        name: 'Decentralization & Censorship Resistance',
+        description: 'No single point of failure or admin backdoor privileges.',
+        weight: 35,
+        maxScore: 10
+      },
+      {
+        id: 'rub-w3-3',
+        name: 'User Experience & Gas Efficiency',
+        description: 'Low transaction overhead and smooth wallet interaction.',
+        weight: 30,
+        maxScore: 10
+      }
+    ],
+    sponsors: [
+      { name: 'Ethereum', logo: 'https://upload.wikimedia.org/wikipedia/commons/0/05/Ethereum_logo_2014.svg', tier: 'Platinum', url: 'https://ethereum.org' },
+      { name: 'Solana', logo: 'https://solana.com/src/img/branding/solanaLogoMark.svg', tier: 'Gold', url: 'https://solana.com' }
+    ],
+    faqs: [
+      {
+        question: 'Which testnets are supported?',
+        answer: 'Ethereum Sepolia, Arbitrum Sepolia, Polygon Amoy, and Solana Devnet are all eligible.'
+      },
+      {
+        question: 'Is smart contract verification required?',
+        answer: 'Yes, all contracts must have verified source code on the respective explorer.'
+      }
+    ],
+    rules: [
+      'All smart contracts must be verifiable on public block explorers.',
+      'Teams must not use audited proprietary code without open-source license disclosure.',
+      'Frontends must be accessible via IPFS, Arweave, or Vercel.'
+    ],
+    requirements: [
+      'Deployed contract address with verified code',
+      'GitHub repository with unit tests (>80% test coverage recommended)',
+      'Working dApp frontend or CLI test suite'
+    ],
+    starterKits: [
+      {
+        title: 'Foundry + Next.js Web3 Starter Kit',
+        url: 'https://github.com/devshub-community/foundry-web3-starter',
+        description: 'Hardened smart contract template with deployment scripts and wagmi React hooks.',
+        tags: ['Solidity', 'Foundry', 'Wagmi']
+      }
+    ]
   },
   {
     id: 'hack-climate-greentech-2026',
@@ -532,15 +590,117 @@ Participants will have access to exclusive API credits from OpenAI, Anthropic, G
         color: 'from-blue-500 to-emerald-600',
       }
     ],
-    prizes: [],
-    timeline: [],
-    judges: [],
-    rubric: [],
-    sponsors: [],
-    faqs: [],
-    rules: [],
-    requirements: [],
-    starterKits: []
+    prizes: [
+      {
+        id: 'prize-earth-1',
+        title: 'Planetary Impact Grand Prize',
+        amount: 25000,
+        currency: 'USD',
+        type: 'grand',
+        description: 'Highest impact computational model with demonstrable carbon reduction potential.'
+      },
+      {
+        id: 'prize-earth-2',
+        title: 'Open Data Earth Award',
+        amount: 15000,
+        currency: 'USD',
+        type: 'track',
+        description: 'Best open-source dataset, analysis API, or public satellite visualization tool.'
+      },
+      {
+        id: 'prize-earth-3',
+        title: 'Community Green Choice',
+        amount: 10000,
+        currency: 'USD',
+        type: 'community',
+        description: 'Most popular grassroots climate solution voted by developers.'
+      }
+    ],
+    timeline: [
+      {
+        id: 'time-ep-1',
+        title: 'Team Formation & Satellite API Access',
+        date: 'Sep 15, 2026',
+        time: '09:00 UTC',
+        description: 'Workshops on Sentinel-2 and ESA earth observation datasets.',
+        completed: false,
+        active: true
+      },
+      {
+        id: 'time-ep-2',
+        title: 'Final Project Submission Deadline',
+        date: 'Sep 28, 2026',
+        time: '23:59 UTC',
+        description: 'Submission portal closes.',
+        completed: false,
+        active: false
+      }
+    ],
+    judges: [
+      {
+        id: 'judge-climate-1',
+        name: 'Dr. Elena Rostova',
+        title: 'Chief Climate Scientist',
+        company: 'Global Geospatial Lab',
+        avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80',
+        bio: 'Remote sensing specialist and IPCC working group advisor.'
+      }
+    ],
+    rubric: [
+      {
+        id: 'rub-ep-1',
+        name: 'Environmental Significance',
+        description: 'Measurable climate impact and alignment with UN Sustainable Development Goals.',
+        weight: 40,
+        maxScore: 10
+      },
+      {
+        id: 'rub-ep-2',
+        name: 'Data Science Rigor',
+        description: 'Proper training methodology, model evaluation, and dataset integrity.',
+        weight: 35,
+        maxScore: 10
+      },
+      {
+        id: 'rub-ep-3',
+        name: 'Open Source Reproducibility',
+        description: 'Clear documentation, permissively licensed code, and easy setup instructions.',
+        weight: 25,
+        maxScore: 10
+      }
+    ],
+    sponsors: [
+      { name: 'Copernicus EU', logo: 'https://upload.wikimedia.org/wikipedia/commons/e/e0/Copernicus_logo.svg', tier: 'Platinum', url: 'https://copernicus.eu' },
+      { name: 'Planet Labs', logo: 'https://upload.wikimedia.org/wikipedia/commons/3/3b/Planet_Labs_logo.svg', tier: 'Gold', url: 'https://planet.com' }
+    ],
+    faqs: [
+      {
+        question: 'Are free satellite imagery APIs provided?',
+        answer: 'Yes! Registered teams receive free access keys to planetary satellite feeds and weather APIs.'
+      },
+      {
+        question: 'Can hardware IoT sensor prototypes participate?',
+        answer: 'Yes, IoT prototypes with simulator feeds or live MQTT streaming are highly encouraged!'
+      }
+    ],
+    rules: [
+      'All datasets used must be properly cited and conform to copyright licenses.',
+      'Models must be runnable on open standard runtimes (PyTorch, ONNX, TensorFlow).',
+      'Team members can collaborate across any time zone.'
+    ],
+    requirements: [
+      'Interactive dashboard or public API endpoint',
+      'GitHub repository with open-source license (MIT, Apache 2.0, AGPL)',
+      'Data provenance summary explaining data sources'
+    ],
+    starterKits: [
+      {
+        title: 'Geospatial Python + Jupyter Starter',
+        url: 'https://github.com/devshub-community/earth-observation-python',
+        description: 'Pre-baked environment with GDAL, Rasterio, Shapely, and PyTorch geospatial loaders.',
+        tags: ['Python', 'PyTorch', 'GeoTIFF']
+      }
+    ]
   },
   {
     id: 'hack-fintech-surge-2026',
@@ -568,16 +728,130 @@ Participants will have access to exclusive API credits from OpenAI, Anthropic, G
     participantsCount: 1650,
     teamsCount: 420,
     submissionsCount: 128,
-    tracks: [],
-    prizes: [],
-    timeline: [],
-    judges: [],
-    rubric: [],
-    sponsors: [],
-    faqs: [],
-    rules: [],
-    requirements: [],
-    starterKits: []
+    tracks: [
+      {
+        id: 'track-ft-payments',
+        name: 'Instant Cross-Border Settlement',
+        description: 'Sub-second multi-currency settlement rails with zero fees for SMBs.',
+        iconName: 'CreditCard',
+        prizePool: 30000,
+        color: 'from-blue-600 to-indigo-600'
+      },
+      {
+        id: 'track-ft-fraud',
+        name: 'AI Anti-Money Laundering & Graph Fraud Defense',
+        description: 'Real-time transaction anomaly detection powered by graph neural networks.',
+        iconName: 'ShieldAlert',
+        prizePool: 30000,
+        color: 'from-rose-500 to-amber-600'
+      }
+    ],
+    prizes: [
+      {
+        id: 'prize-ft-grand',
+        title: 'FinTech Velocity Champion',
+        amount: 30000,
+        currency: 'USD',
+        type: 'grand',
+        description: 'Top overall financial application with bank-grade security and audited compliance.'
+      },
+      {
+        id: 'prize-ft-runner',
+        title: 'Runner Up Excellence',
+        amount: 20000,
+        currency: 'USD',
+        type: 'track',
+        description: 'Outstanding technical implementation and merchant UX.'
+      },
+      {
+        id: 'prize-ft-security',
+        title: 'Best Security & Fraud Defense Architecture',
+        amount: 10000,
+        currency: 'USD',
+        type: 'special',
+        description: 'Highest score in cryptographic protection, zero trust, and synthetic identity prevention.'
+      }
+    ],
+    timeline: [
+      {
+        id: 'time-ft-1',
+        title: 'Hacking Period Completed',
+        date: 'Jul 18, 2026',
+        time: '23:59 UTC',
+        description: 'Submissions closed for evaluations.',
+        completed: true,
+        active: false
+      },
+      {
+        id: 'time-ft-2',
+        title: 'Winners Crowned',
+        date: 'Jul 20, 2026',
+        time: '18:00 UTC',
+        description: 'Grand prize and runner up awards distributed.',
+        completed: true,
+        active: false
+      }
+    ],
+    judges: [
+      {
+        id: 'judge-ft-1',
+        name: 'David Sterling',
+        title: 'VP of Payments Engineering',
+        company: 'Velocity Capital',
+        avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80',
+        bio: 'Specialist in high-throughput ISO 20022 message processing.'
+      }
+    ],
+    rubric: [
+      {
+        id: 'rub-ft-1',
+        name: 'Security & Regulatory Compliance',
+        description: 'PCI-DSS, KYC/AML mock compliance, data encryption at rest and in transit.',
+        weight: 40,
+        maxScore: 10
+      },
+      {
+        id: 'rub-ft-2',
+        name: 'Transaction Throughput & Latency',
+        description: 'Performance under concurrency and stress testing.',
+        weight: 35,
+        maxScore: 10
+      },
+      {
+        id: 'rub-ft-3',
+        name: 'Developer & Customer Experience',
+        description: 'API SDK ergonomics and checkout UI polish.',
+        weight: 25,
+        maxScore: 10
+      }
+    ],
+    sponsors: [
+      { name: 'Stripe', logo: 'https://upload.wikimedia.org/wikipedia/commons/b/ba/Stripe_Logo%2C_revised_2016.svg', tier: 'Platinum', url: 'https://stripe.com' },
+      { name: 'Plaid', logo: 'https://upload.wikimedia.org/wikipedia/commons/7/7b/Plaid_logo.svg', tier: 'Gold', url: 'https://plaid.com' }
+    ],
+    faqs: [
+      {
+        question: 'Are mock banking sandbox APIs supplied?',
+        answer: 'Yes, mock sandbox environments for Plaid and Stripe are available in the starter kit.'
+      }
+    ],
+    rules: [
+      'No actual live customer financial credentials or real cards may be used.',
+      'All transactions must use simulated or testnet tokens.'
+    ],
+    requirements: [
+      'Working checkout or AML fraud dashboard',
+      'GitHub repository with unit and integration tests',
+      'Architecture design document explaining security measures'
+    ],
+    starterKits: [
+      {
+        title: 'FastAPI + Next.js FinTech Sandbox Kit',
+        url: 'https://github.com/devshub-community/fintech-sandbox-starter',
+        description: 'Full stack starter with synthetic bank transaction generator and fraud graph visualizer.',
+        tags: ['FastAPI', 'Next.js', 'Stripe Mock']
+      }
+    ]
   }
 ];
 

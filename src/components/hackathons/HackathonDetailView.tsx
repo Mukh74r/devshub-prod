@@ -804,7 +804,13 @@ export const HackathonDetailView: React.FC<HackathonDetailViewProps> = ({
             <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
               <h3 className="text-base font-bold text-white">Eligibility & Code of Conduct</h3>
               <ul className="space-y-2.5 text-xs text-slate-300 list-disc list-inside leading-relaxed">
-                {hackathon.rules.map((rule, idx) => (
+                {((hackathon.rules && hackathon.rules.length > 0) ? hackathon.rules : [
+                  'All code and project logic must be created during the official hackathon timeline.',
+                  'Squads must consist of 1 to 4 participants.',
+                  'Submissions must include a working code repository link and a demo walkthrough video or link.',
+                  'Harassment, offensive materials, or intellectual property plagiarism results in immediate disqualification.',
+                  'Decisions made by the official judging panel are final and binding.'
+                ]).map((rule, idx) => (
                   <li key={idx} className="pl-1">{rule}</li>
                 ))}
               </ul>
@@ -814,7 +820,24 @@ export const HackathonDetailView: React.FC<HackathonDetailViewProps> = ({
             <div className="space-y-4">
               <h3 className="text-base font-bold text-white">Frequently Asked Questions</h3>
               <div className="space-y-3">
-                {hackathon.faqs.map((faq, idx) => (
+                {((hackathon.faqs && hackathon.faqs.length > 0) ? hackathon.faqs : [
+                  {
+                    question: 'Who can register and participate in this hackathon?',
+                    answer: 'Participation is 100% free and open to developers, designers, and students worldwide.'
+                  },
+                  {
+                    question: 'Can I participate solo or do I need a squad?',
+                    answer: 'You can participate solo or collaborate with a team of up to 4 members. Use the "Find Teammates" tab to discover teammates.'
+                  },
+                  {
+                    question: 'What are the required deliverables?',
+                    answer: 'A public GitHub/GitLab repository, an elevator pitch with architectural summary, and a live demo or video walkthrough.'
+                  },
+                  {
+                    question: 'When will prizes be distributed?',
+                    answer: 'Winners will be officially announced after judge evaluations are finalized, and prize payouts are handled directly by the organizers and sponsor foundations.'
+                  }
+                ]).map((faq, idx) => (
                   <div key={idx} className="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
                     <h4 className="text-xs sm:text-sm font-bold text-white flex items-center gap-2">
                       <HelpCircle className="w-4 h-4 text-blue-400" />

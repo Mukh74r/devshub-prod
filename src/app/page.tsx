@@ -239,9 +239,9 @@ export default function HomePage() {
         )}
 
         {/* VIEW 2: HACKATHON DETAIL HUB */}
-        {activeView === 'detail' && selectedHackathon && (
+        {activeView === 'detail' && (
           <HackathonDetailView
-            hackathon={selectedHackathon}
+            hackathon={selectedHackathon || hackathons[0]}
             onBack={() => {
               setSelectedHackathon(null);
               setActiveView('explore');
@@ -330,13 +330,13 @@ export default function HomePage() {
       />
 
       {/* Floating Support Button */}
-      <div className="fixed bottom-6 right-6 z-30">
+      <div className="fixed bottom-6 left-6 z-30">
         <button
           onClick={() => setIsSupportModalOpen(true)}
-          className="group px-4 py-2.5 rounded-full bg-slate-900/90 hover:bg-blue-600 border border-slate-700/80 hover:border-blue-500 text-slate-300 hover:text-white text-xs font-bold shadow-2xl backdrop-blur-md transition-all flex items-center gap-2 hover:scale-105"
+          className="group px-4 py-2.5 rounded-full bg-slate-900/95 hover:bg-blue-600 border border-slate-700/90 hover:border-blue-500 text-slate-300 hover:text-white text-xs font-bold shadow-2xl backdrop-blur-md transition-all flex items-center gap-2 hover:scale-105"
         >
           <HelpCircle className="w-4 h-4 text-blue-400 group-hover:text-white" />
-          <span>Support & Help</span>
+          <span>Support & Community</span>
         </button>
       </div>
 
