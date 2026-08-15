@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import { HackathonProvider } from '@/context/HackathonContext';
-import { KofiWidget } from '@/components/common/KofiWidget';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -39,7 +38,6 @@ export default function RootLayout({
         <HackathonProvider>
           {children}
         </HackathonProvider>
-        <KofiWidget />
       </body>
     </html>
   );

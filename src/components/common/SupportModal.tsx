@@ -11,10 +11,9 @@ import {
   CheckCircle2, 
   Send, 
   Heart,
-  Globe,
-  Coffee
+  Globe
 } from 'lucide-react';
-import { GithubIcon, DiscordIcon, TwitterIcon, KofiIcon } from '@/components/common/Icons';
+import { GithubIcon, DiscordIcon, TwitterIcon } from '@/components/common/Icons';
 import { useHackathon } from '@/context/HackathonContext';
 
 interface SupportModalProps {
@@ -69,7 +68,7 @@ export const SupportModal: React.FC<SupportModalProps> = ({ isOpen, onClose }) =
             </div>
             <div>
               <h3 className="text-lg font-bold text-white">Open Source Support & Community Hub</h3>
-              <p className="text-xs text-slate-400">Get assistance, report issues, or support the project on Ko-fi</p>
+              <p className="text-xs text-slate-400">Get assistance, report issues, or connect with maintainers</p>
             </div>
           </div>
           <button
@@ -78,28 +77,6 @@ export const SupportModal: React.FC<SupportModalProps> = ({ isOpen, onClose }) =
           >
             <X className="w-5 h-5" />
           </button>
-        </div>
-
-        {/* Ko-fi Sponsorship Hero Banner */}
-        <div className="px-6 py-4 bg-gradient-to-r from-amber-500/15 via-rose-500/10 to-indigo-500/10 border-b border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-3 text-center sm:text-left">
-            <div className="w-10 h-10 rounded-2xl bg-amber-400 text-slate-950 flex items-center justify-center font-bold shadow-md shrink-0">
-              <KofiIcon className="w-5 h-5" />
-            </div>
-            <div>
-              <p className="text-xs font-bold text-white">Support DevsHub on Ko-fi</p>
-              <p className="text-[11px] text-slate-300">Help fund open-source hosting, bounties, and server compute for everyone.</p>
-            </div>
-          </div>
-          <a
-            href="https://ko-fi.com/Q6U6253YC2"
-            target="_blank"
-            rel="noreferrer"
-            className="px-4 py-2 rounded-xl bg-[#72a4f2] hover:bg-[#5b92e5] text-slate-950 font-bold text-xs shadow-lg shadow-blue-500/20 transition-all flex items-center gap-1.5 shrink-0 whitespace-nowrap hover:scale-105"
-          >
-            <Coffee className="w-4 h-4" />
-            Support on Ko-fi
-          </a>
         </div>
 
         {/* Quick Links Grid */}
