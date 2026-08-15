@@ -1,7 +1,27 @@
 {
   "name": "devshub-prod",
-  "version": "0.1.0",
-  "private": true,
+  "version": "1.0.0",
+  "description": "Open Source Online Hackathon Platform for Organizers, Hackers, and Judges",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Mukh74r/devshub-prod.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Mukh74r/devshub-prod/issues"
+  },
+  "homepage": "https://github.com/Mukh74r/devshub-prod#readme",
+  "keywords": [
+    "hackathon",
+    "open-source",
+    "nextjs",
+    "react",
+    "tailwind-css",
+    "hackathon-platform",
+    "judging-rubric",
+    "teammate-finder",
+    "leaderboard"
+  ],
   "scripts": {
     "dev": "next dev",
     "build": "next build",
