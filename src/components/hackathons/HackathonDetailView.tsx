@@ -295,7 +295,7 @@ export const HackathonDetailView: React.FC<HackathonDetailViewProps> = ({
             return (
               <button
                 key={tab.id}
-                onClick={() => setActiveTab(tab.id as any)}
+                onClick={() => setActiveTab(tab.id as 'overview' | 'prizes' | 'timeline' | 'teams' | 'submissions' | 'rubric' | 'announcements' | 'rules')}
                 className={`py-3 px-4 text-xs font-semibold border-b-2 flex items-center gap-2 whitespace-nowrap transition-colors ${
                   isSelected
                     ? 'border-blue-500 text-blue-400 bg-blue-500/5'
@@ -736,7 +736,7 @@ export const HackathonDetailView: React.FC<HackathonDetailViewProps> = ({
                 <div className="flex items-center justify-between">
                   <select
                     value={announcementCategory}
-                    onChange={(e) => setAnnouncementCategory(e.target.value as any)}
+                    onChange={(e) => setAnnouncementCategory(e.target.value as Announcement['category'])}
                     className="bg-slate-950 border border-slate-800 text-xs rounded-xl px-3 py-1.5 text-slate-300"
                   >
                     <option value="general">General Update</option>

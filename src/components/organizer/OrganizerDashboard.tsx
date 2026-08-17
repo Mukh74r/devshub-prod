@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { useHackathon } from '@/context/HackathonContext';
-import { Hackathon, Submission, HackathonStatus } from '@/types';
+import { Hackathon, Submission, HackathonStatus, Announcement } from '@/types';
 import { 
   LayoutDashboard, 
   Users, 
@@ -287,7 +287,7 @@ export const OrganizerDashboard: React.FC<OrganizerDashboardProps> = ({
                         <td className="p-3.5">
                           <select
                             value={sub.status}
-                            onChange={(e) => handleStatusChange(sub.id, e.target.value as any)}
+                            onChange={(e) => handleStatusChange(sub.id, e.target.value as Submission['status'])}
                             className="bg-slate-950 border border-slate-800 text-xs rounded-lg px-2 py-1 text-slate-200 focus:outline-none focus:border-blue-500"
                           >
                             <option value="submitted">Submitted</option>
@@ -369,7 +369,7 @@ export const OrganizerDashboard: React.FC<OrganizerDashboardProps> = ({
                 <label className="block text-xs font-semibold text-slate-300 mb-1">Category</label>
                 <select
                   value={annCategory}
-                  onChange={(e) => setAnnCategory(e.target.value as any)}
+                  onChange={(e) => setAnnCategory(e.target.value as Announcement['category'])}
                   className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-white"
                 >
                   <option value="general">General Broadcast</option>

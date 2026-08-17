@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { 
   Hackathon, 
   User, 
@@ -8,8 +8,7 @@ import {
   Submission, 
   Announcement, 
   NotificationItem, 
-  JudgeScore,
-  RubricCriteria
+  JudgeScore
 } from '@/types';
 import { 
   INITIAL_USERS, 
@@ -75,6 +74,13 @@ const STORAGE_KEYS = {
   BOOKMARKS: 'devshub_bookmarks_v1',
 };
 
+function generateId(prefix: string): string {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return `${prefix}-${crypto.randomUUID().slice(0, 8)}`;
+  }
+  return `${prefix}-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
+}
+
 export const HackathonProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [isHydrated, setIsHydrated] = useState(false);
   const [users] = useState<User[]>(INITIAL_USERS);
@@ -87,37 +93,46 @@ export const HackathonProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   const [registeredHackathons, setRegisteredHackathons] = useState<string[]>(['hack-agentic-ai-2026']);
   const [bookmarkedHackathons, setBookmarkedHackathons] = useState<string[]>(['hack-agentic-ai-2026', 'hack-web3-sovereign-2026']);
 
-  // Load state from localStorage on client mount
+  // Load state from localStorage asynchronously to prevent cascading renders
   useEffect(() => {
-    try {
-      const storedUserId = localStorage.getItem(STORAGE_KEYS.CURRENT_USER_ID);
-      if (storedUserId) setCurrentUserId(storedUserId);
+    let active = true;
+    const timer = setTimeout(() => {
+      if (!active) return;
+      try {
+        const storedUserId = localStorage.getItem(STORAGE_KEYS.CURRENT_USER_ID);
+        if (storedUserId) setCurrentUserId(storedUserId);
 
-      const storedHackathons = localStorage.getItem(STORAGE_KEYS.HACKATHONS);
-      if (storedHackathons) setHackathons(JSON.parse(storedHackathons));
+        const storedHackathons = localStorage.getItem(STORAGE_KEYS.HACKATHONS);
+        if (storedHackathons) setHackathons(JSON.parse(storedHackathons));
 
-      const storedTeams = localStorage.getItem(STORAGE_KEYS.TEAMS);
-      if (storedTeams) setTeams(JSON.parse(storedTeams));
+        const storedTeams = localStorage.getItem(STORAGE_KEYS.TEAMS);
+        if (storedTeams) setTeams(JSON.parse(storedTeams));
 
-      const storedSubmissions = localStorage.getItem(STORAGE_KEYS.SUBMISSIONS);
-      if (storedSubmissions) setSubmissions(JSON.parse(storedSubmissions));
+        const storedSubmissions = localStorage.getItem(STORAGE_KEYS.SUBMISSIONS);
+        if (storedSubmissions) setSubmissions(JSON.parse(storedSubmissions));
 
-      const storedAnnouncements = localStorage.getItem(STORAGE_KEYS.ANNOUNCEMENTS);
-      if (storedAnnouncements) setAnnouncements(JSON.parse(storedAnnouncements));
+        const storedAnnouncements = localStorage.getItem(STORAGE_KEYS.ANNOUNCEMENTS);
+        if (storedAnnouncements) setAnnouncements(JSON.parse(storedAnnouncements));
 
-      const storedNotifications = localStorage.getItem(STORAGE_KEYS.NOTIFICATIONS);
-      if (storedNotifications) setNotifications(JSON.parse(storedNotifications));
+        const storedNotifications = localStorage.getItem(STORAGE_KEYS.NOTIFICATIONS);
+        if (storedNotifications) setNotifications(JSON.parse(storedNotifications));
 
-      const storedRegistered = localStorage.getItem(STORAGE_KEYS.REGISTERED);
-      if (storedRegistered) setRegisteredHackathons(JSON.parse(storedRegistered));
+        const storedRegistered = localStorage.getItem(STORAGE_KEYS.REGISTERED);
+        if (storedRegistered) setRegisteredHackathons(JSON.parse(storedRegistered));
 
-      const storedBookmarks = localStorage.getItem(STORAGE_KEYS.BOOKMARKS);
-      if (storedBookmarks) setBookmarkedHackathons(JSON.parse(storedBookmarks));
-    } catch (e) {
-      console.warn('Could not hydrate storage state', e);
-    } finally {
-      setIsHydrated(true);
-    }
+        const storedBookmarks = localStorage.getItem(STORAGE_KEYS.BOOKMARKS);
+        if (storedBookmarks) setBookmarkedHackathons(JSON.parse(storedBookmarks));
+      } catch (e) {
+        console.warn('Could not hydrate storage state', e);
+      } finally {
+        setIsHydrated(true);
+      }
+    }, 0);
+
+    return () => {
+      active = false;
+      clearTimeout(timer);
+    };
   }, []);
 
   // Sync to localStorage
@@ -149,13 +164,41 @@ export const HackathonProvider: React.FC<{ children: React.ReactNode }> = ({ chi
 
   const currentUser = users.find((u) => u.id === currentUserId) || users[0];
 
-  const setCurrentUserById = (userId: string) => {
+  const addNotification = useCallback((
+    title: string,
+    message: string,
+    type: NotificationItem['type'],
+    link?: string
+  ) => {
+    const newNotif: NotificationItem = {
+      id: generateId('notif'),
+      title,
+      message,
+      timestamp: 'Just now',
+      read: false,
+      type,
+      link,
+    };
+    setNotifications((prev) => [newNotif, ...prev]);
+  }, []);
+
+  const markNotificationRead = useCallback((id: string) => {
+    setNotifications((prev) =>
+      prev.map((n) => (n.id === id ? { ...n, read: true } : n))
+    );
+  }, []);
+
+  const markAllNotificationsRead = useCallback(() => {
+    setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
+  }, []);
+
+  const setCurrentUserById = useCallback((userId: string) => {
     const target = users.find((u) => u.id === userId);
     if (target) {
       setCurrentUserId(userId);
       addNotification('Role Switched', `Switched active profile to ${target.name} (${target.role.toUpperCase()})`, 'general');
     }
-  };
+  }, [addNotification, users]);
 
   const getHackathonBySlug = (slug: string) => {
     return hackathons.find((h) => h.slug === slug || h.id === slug);
@@ -165,8 +208,8 @@ export const HackathonProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     return hackathons.find((h) => h.id === id);
   };
 
-  const addHackathon = (data: Omit<Hackathon, 'id' | 'participantsCount' | 'teamsCount' | 'submissionsCount'>): Hackathon => {
-    const id = `hack-${Date.now()}`;
+  const addHackathon = useCallback((data: Omit<Hackathon, 'id' | 'participantsCount' | 'teamsCount' | 'submissionsCount'>): Hackathon => {
+    const id = generateId('hack');
     const newHackathon: Hackathon = {
       ...data,
       id,
@@ -177,24 +220,24 @@ export const HackathonProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     setHackathons((prev) => [newHackathon, ...prev]);
     addNotification('Hackathon Published', `"${newHackathon.title}" is now live and accepting registrations!`, 'announcement');
     return newHackathon;
-  };
+  }, [addNotification]);
 
-  const updateHackathon = (id: string, updates: Partial<Hackathon>) => {
+  const updateHackathon = useCallback((id: string, updates: Partial<Hackathon>) => {
     setHackathons((prev) =>
       prev.map((h) => (h.id === id ? { ...h, ...updates } : h))
     );
-  };
+  }, []);
 
-  const getTeamsForHackathon = (hackathonId: string) => {
+  const getTeamsForHackathon = useCallback((hackathonId: string) => {
     return teams.filter((t) => t.hackathonId === hackathonId);
-  };
+  }, [teams]);
 
-  const createTeam = (
+  const createTeam = useCallback((
     hackathonId: string,
     teamData: { name: string; tagline: string; openRoles: string[]; neededSkills: string[] }
   ): Team => {
     const newTeam: Team = {
-      id: `team-${Date.now()}`,
+      id: generateId('team'),
       hackathonId,
       name: teamData.name,
       tagline: teamData.tagline,
@@ -222,9 +265,9 @@ export const HackathonProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     );
     addNotification('Team Created', `Team "${newTeam.name}" was formed successfully.`, 'team');
     return newTeam;
-  };
+  }, [addNotification, currentUser.avatar, currentUser.id, currentUser.name]);
 
-  const joinTeam = (teamId: string, roleName: string) => {
+  const joinTeam = useCallback((teamId: string, roleName: string) => {
     setTeams((prev) =>
       prev.map((team) => {
         if (team.id === teamId) {
@@ -252,20 +295,20 @@ export const HackathonProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       })
     );
     addNotification('Joined Team', `You have successfully joined the team!`, 'team');
-  };
+  }, [addNotification, currentUser.avatar, currentUser.id, currentUser.name]);
 
-  const getSubmissionsForHackathon = (hackathonId: string) => {
+  const getSubmissionsForHackathon = useCallback((hackathonId: string) => {
     return submissions.filter((s) => s.hackathonId === hackathonId);
-  };
+  }, [submissions]);
 
-  const getSubmissionById = (id: string) => {
+  const getSubmissionById = useCallback((id: string) => {
     return submissions.find((s) => s.id === id);
-  };
+  }, [submissions]);
 
-  const submitProject = (
+  const submitProject = useCallback((
     submissionData: Omit<Submission, 'id' | 'upvotes' | 'submittedAt' | 'hasUpvoted' | 'judgeScores'>
   ): Submission => {
-    const id = `sub-${Date.now()}`;
+    const id = generateId('sub');
     const newSubmission: Submission = {
       ...submissionData,
       id,
@@ -300,15 +343,15 @@ export const HackathonProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       'submission'
     );
     return newSubmission;
-  };
+  }, [addNotification]);
 
-  const updateSubmission = (id: string, updates: Partial<Submission>) => {
+  const updateSubmission = useCallback((id: string, updates: Partial<Submission>) => {
     setSubmissions((prev) =>
       prev.map((s) => (s.id === id ? { ...s, ...updates } : s))
     );
-  };
+  }, []);
 
-  const toggleUpvote = (submissionId: string) => {
+  const toggleUpvote = useCallback((submissionId: string) => {
     setSubmissions((prev) =>
       prev.map((s) => {
         if (s.id === submissionId) {
@@ -322,9 +365,9 @@ export const HackathonProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         return s;
       })
     );
-  };
+  }, []);
 
-  const submitJudgeScore = (
+  const submitJudgeScore = useCallback((
     submissionId: string,
     scoreData: { criteriaScores: { criteriaId: string; score: number }[]; comments: string }
   ) => {
@@ -382,13 +425,13 @@ export const HackathonProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       `Your evaluation for "${targetSubmission.title}" has been saved.`,
       'judging'
     );
-  };
+  }, [addNotification, currentUser.id, currentUser.name, hackathons, submissions]);
 
-  const getAnnouncementsForHackathon = (hackathonId: string) => {
+  const getAnnouncementsForHackathon = useCallback((hackathonId: string) => {
     return announcements.filter((a) => a.hackathonId === hackathonId);
-  };
+  }, [announcements]);
 
-  const addAnnouncement = (
+  const addAnnouncement = useCallback((
     hackathonId: string,
     title: string,
     content: string,
@@ -396,7 +439,7 @@ export const HackathonProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     isPinned: boolean = false
   ) => {
     const newAnn: Announcement = {
-      id: `ann-${Date.now()}`,
+      id: generateId('ann'),
       hackathonId,
       title,
       content,
@@ -408,63 +451,35 @@ export const HackathonProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     };
     setAnnouncements((prev) => [newAnn, ...prev]);
     addNotification('New Announcement Broadcasted', title, 'announcement');
-  };
+  }, [addNotification, currentUser.avatar, currentUser.name]);
 
-  const registerForHackathon = (hackathonId: string) => {
-    if (!registeredHackathons.includes(hackathonId)) {
-      setRegisteredHackathons((prev) => [...prev, hackathonId]);
-      setHackathons((prev) =>
-        prev.map((h) =>
-          h.id === hackathonId ? { ...h, participantsCount: h.participantsCount + 1 } : h
-        )
-      );
-      addNotification(
-        'Registration Confirmed! 🎉',
-        'You are registered for this hackathon. Check out the starter kits and find your squad!',
-        'general'
-      );
-    }
-  };
-
-  const isRegistered = (hackathonId: string) => registeredHackathons.includes(hackathonId);
-
-  const markNotificationRead = (id: string) => {
-    setNotifications((prev) =>
-      prev.map((n) => (n.id === id ? { ...n, read: true } : n))
+  const registerForHackathon = useCallback((hackathonId: string) => {
+    setRegisteredHackathons((prev) => {
+      if (prev.includes(hackathonId)) return prev;
+      return [...prev, hackathonId];
+    });
+    setHackathons((prev) =>
+      prev.map((h) =>
+        h.id === hackathonId ? { ...h, participantsCount: h.participantsCount + 1 } : h
+      )
     );
-  };
+    addNotification(
+      'Registration Confirmed! 🎉',
+      'You are registered for this hackathon. Check out the starter kits and find your squad!',
+      'general'
+    );
+  }, [addNotification]);
+  const isRegistered = useCallback((hackathonId: string) => registeredHackathons.includes(hackathonId), [registeredHackathons]);
 
-  const markAllNotificationsRead = () => {
-    setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
-  };
-
-  const addNotification = (
-    title: string,
-    message: string,
-    type: NotificationItem['type'],
-    link?: string
-  ) => {
-    const newNotif: NotificationItem = {
-      id: `notif-${Date.now()}`,
-      title,
-      message,
-      timestamp: 'Just now',
-      read: false,
-      type,
-      link,
-    };
-    setNotifications((prev) => [newNotif, ...prev]);
-  };
-
-  const toggleBookmark = (hackathonId: string) => {
+  const toggleBookmark = useCallback((hackathonId: string) => {
     setBookmarkedHackathons((prev) =>
       prev.includes(hackathonId)
         ? prev.filter((id) => id !== hackathonId)
         : [...prev, hackathonId]
     );
-  };
+  }, []);
 
-  const isBookmarked = (hackathonId: string) => bookmarkedHackathons.includes(hackathonId);
+  const isBookmarked = useCallback((hackathonId: string) => bookmarkedHackathons.includes(hackathonId), [bookmarkedHackathons]);
 
   return (
     <HackathonContext.Provider

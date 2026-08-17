@@ -165,7 +165,7 @@ export const SupportModal: React.FC<SupportModalProps> = ({ isOpen, onClose }) =
                       <button
                         key={item.id}
                         type="button"
-                        onClick={() => setTicketType(item.id as any)}
+                        onClick={() => setTicketType(item.id as 'question' | 'bug' | 'feature' | 'organizer_help')}
                         className={`p-2.5 rounded-xl border text-xs font-semibold flex flex-col items-center gap-1.5 transition-all ${
                           isSelected
                             ? 'bg-blue-600/20 text-blue-300 border-blue-500/50'

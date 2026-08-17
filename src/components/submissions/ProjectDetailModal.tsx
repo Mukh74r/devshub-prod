@@ -289,7 +289,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
                     </div>
 
                     <p className="text-xs text-slate-300 italic bg-slate-900/60 p-3 rounded-xl border border-slate-800">
-                      "{js.comments}"
+                      &ldquo;{js.comments}&rdquo;
                     </p>
                   </div>
                 ))}
